@@ -1,0 +1,81 @@
+cells:
+  - kind: 2
+    languageId: sql
+    value: "CREATE TABLE department (dept_id VARCHAR(40), dept_name VARCHAR(40));\r
+
+      \r
+
+      CREATE TABLE employees (\r
+
+      \    emp_id VARCHAR(40),\r
+
+      \    emp_name VARCHAR(40),\r
+
+      \    age VARCHAR(40),\r
+
+      \    city VARCHAR(40),\r
+
+      \    dept_id VARCHAR(40),\r
+
+      \    hire_date VARCHAR(40)\r
+
+      );\r
+
+      \r
+
+      CREATE TABLE salaries (\r
+
+      \    salary_id VARCHAR(40),\r
+
+      \    emp_id VARCHAR(40),\r
+
+      \    salary VARCHAR(40),\r
+
+      \    salary_date VARCHAR(40)\r
+
+      );\r
+
+      \r
+
+      CREATE TABLE attendance (\r
+
+      \    attendance_id VARCHAR(40),\r
+
+      \    emp_id VARCHAR(40),\r
+
+      \    attendance_date VARCHAR(40),\r
+
+      \    status VARCHAR(40)\r
+
+      );\r
+
+      \r
+
+      CREATE TABLE performance (\r
+
+      \    emp_id VARCHAR(40),\r
+
+      \    rating_2002 VARCHAR(40),\r
+
+      \    rating_2003 VARCHAR(40),\r
+
+      \    rating_2004 VARCHAR(40)\r
+
+      );\r
+
+      \r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    employees;"
+    metadata: {}
+metadata:
+  conn:
+    id: TVpWkrDg-4dolueR3uPPa
+    name: 50_days_sql_challenge
+  database: 50_days_sql_challenge
+  schema: public
