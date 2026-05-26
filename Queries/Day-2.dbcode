@@ -1,0 +1,97 @@
+cells:
+  - kind: 2
+    languageId: sql
+    value: "-- checking total null or blank rows in the cleaned tables\r
+
+      -- cleaned department\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    cleaned_department\r
+
+      WHERE \r
+
+      \    dept_name IS NULL \r
+
+      \ OR dept_name = ''\r
+
+      \ OR dept_id IS NULL \r
+
+      \ OR dept_id = '';\r
+
+      \r
+
+      -- cleaned employees\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    cleaned_employees\r
+
+      WHERE \r
+
+      \       emp_name = '' \r
+
+      \    OR emp_name IS NULL\r
+
+      \    OR city = '' \r
+
+      \    OR city IS NULL\r
+
+      \    OR dept_id = ''\r
+
+      \    OR dept_id IS NULL\r
+
+      \    OR age = '' \r
+
+      \    OR age IS NULL\r
+
+      \    OR emp_id = ''\r
+
+      \    OR emp_id is NULL\r
+
+      \    OR hire_date = ''\r
+
+      \    OR hire_date is NULL;\r
+
+      \r
+
+      -- cleaned salaries\r
+
+      SELECT * From cleaned_salaries\r
+
+      WHERE emp_id = '' OR emp_id IS NULL\r
+
+      OR salary = '' OR salary IS NULL\r
+
+      OR salary_id = '' OR salary_id IS NULL\r
+
+      OR salary_date = '' OR salary_date IS NULL; \r
+
+      \r
+
+      -- cleaned performance\r
+
+      SELECT * FROM cleaned_performance\r
+
+      WHERE emp_id = '' OR emp_id IS NULL\r
+
+      OR rating_2002 = '' OR rating_2002 IS NULL\r
+
+      OR rating_2003 = '' OR rating_2003 IS NULL\r
+
+      OR rating_2004 = '' OR rating_2004 IS NULL;"
+    metadata: {}
+metadata:
+  conn:
+    id: TVpWkrDg-4dolueR3uPPa
+    name: 50_days_sql_challenge
+  database: 50_days_sql_challenge
+  schema: public

@@ -71,7 +71,77 @@ cells:
 
       FROM\r
 
-      \    employees;"
+      \    employees;\r
+
+      \r
+
+      -- Cleaned tables\r
+
+      CREATE TABLE cleaned_department AS\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    department;\r
+
+      \r
+
+      \r
+
+      CREATE TABLE cleaned_employees AS\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    employees;\r
+
+      \r
+
+      \r
+
+      CREATE TABLE cleaned_salaries AS\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    salaries;\r
+
+      \r
+
+      \r
+
+      CREATE TABLE cleaned_attendance AS\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    attendance;\r
+
+      \r
+
+      \r
+
+      CREATE TABLE cleaned_performance AS\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    performance;"
     metadata: {}
 metadata:
   conn:
