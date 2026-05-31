@@ -1,0 +1,261 @@
+cells:
+  - kind: 2
+    languageId: sql
+    value: "UPDATE cleaned_employees\r
+
+      SET\r
+
+      \    emp_name = 'Unknown'\r
+
+      WHERE\r
+
+      \    emp_name IS NULL\r
+
+      \    OR emp_id = '';\r
+
+      \r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    cleaned_employees;\r
+
+      \r
+
+      -- set city to dehli where emp_id is 13\r
+
+      UPDATE cleaned_employees\r
+
+      SET\r
+
+      \    city = 'Delhi NCR'\r
+
+      WHERE\r
+
+      \    city IS NULL\r
+
+      \    OR city = '';\r
+
+      \r
+
+      UPDATE cleaned_employees\r
+
+      SET\r
+
+      \    city = 'Delhi NCR'\r
+
+      WHERE\r
+
+      \    city = 'Delhi'\r
+
+      \    AND emp_id != '13';\r
+
+      \r
+
+      -- cleaned employees\r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    cleaned_employees\r
+
+      Where\r
+
+      \    city = 'Delhi NCR';\r
+
+      \r
+
+      -- c;eamed performance\r
+
+      UPDATE cleaned_performance\r
+
+      SET\r
+
+      \    rating_2003 = '0'\r
+
+      WHERE\r
+
+      \    rating_2003 IS NULL;\r
+
+      \r
+
+      SELECT\r
+
+      \    *\r
+
+      FROM\r
+
+      \    cleaned_performance\r
+
+      WHERE\r
+
+      \    rating_2003 = '0';\r
+
+      \r
+
+      -- find duplicate VALUES\r
+
+      -- employees\r
+
+      SELECT\r
+
+      \    emp_id,\r
+
+      \    emp_name,\r
+
+      \    city,\r
+
+      \    COUNT(*)\r
+
+      FROM\r
+
+      \    cleaned_employees\r
+
+      GROUP BY\r
+
+      \    emp_id,\r
+
+      \    emp_name,\r
+
+      \    city\r
+
+      HAVING\r
+
+      \    COUNT(*) > 1;\r
+
+      \r
+
+      -- departments\r
+
+      -- no duplicates found\r
+
+      SELECT\r
+
+      \    dept_id,\r
+
+      \    dept_name,\r
+
+      \    COUNT(*)\r
+
+      FROM\r
+
+      \    cleaned_department\r
+
+      GROUP BY\r
+
+      \    dept_id,\r
+
+      \    dept_name\r
+
+      HAVING\r
+
+      \    COUNT(*) > 1;\r
+
+      \r
+
+      -- salaries\r
+
+      SELECT\r
+
+      \    emp_id,\r
+
+      \    salary_id,\r
+
+      \    salary,\r
+
+      \    COUNT(*)\r
+
+      FROM\r
+
+      \    cleaned_salaries\r
+
+      GROUP BY\r
+
+      \    emp_id,\r
+
+      \    salary_id,\r
+
+      \    salary\r
+
+      HAVING\r
+
+      \    COUNT(*) > 1;\r
+
+      \r
+
+      -- Performance\r
+
+      SELECT\r
+
+      \    emp_id,\r
+
+      \    rating_2002,\r
+
+      \    rating_2003,\r
+
+      \    rating_2004,\r
+
+      \    COUNT(*)\r
+
+      FROM\r
+
+      \    cleaned_performance\r
+
+      GROUP BY\r
+
+      \    emp_id,\r
+
+      \    rating_2002,\r
+
+      \    rating_2003,\r
+
+      \    rating_2004\r
+
+      HAVING\r
+
+      \    COUNT(*) > 1;\r
+
+      \r
+
+      -- Attendance\r
+
+      -- no duplicate values\r
+
+      SELECT\r
+
+      \    emp_id,\r
+
+      \    attendance_id,\r
+
+      \    status,\r
+
+      \    COUNT(*)\r
+
+      FROM\r
+
+      \    cleaned_attendance\r
+
+      GROUP BY\r
+
+      \    emp_id,\r
+
+      \    attendance_id,\r
+
+      \    status\r
+
+      HAVING\r
+
+      \    COUNT(*) > 1;"
+    metadata: {}
+metadata:
+  conn:
+    id: TVpWkrDg-4dolueR3uPPa
+    name: 50_days_sql_challenge
+  database: 50_days_sql_challenge
+  schema: public
